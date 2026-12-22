@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#040712" />
+  <title>Neon Survivor</title>
+  <link rel="icon" type="image/png" href="assets/img/icon.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="game-wrap">
+    <canvas id="game"></canvas>
+
+    <!-- In-game HUD -->
+    <div id="hud" class="hidden">
+      <div id="xp-bar-wrap"><div id="xp-bar"></div></div>
+
+      <div class="hud-top">
+        <div class="hud-left">
+          <div id="hp-row"></div>
+        </div>
+        <div class="hud-center">
+          <div id="score-val">0</div>
+          <div id="wave-badge">WAVE 1 · LV 1</div>
+        </div>
+        <div class="hud-right">
+          <button id="btn-mute" class="icon-btn" aria-label="Toggle Sound">🔊</button>
+          <button id="btn-pause" class="icon-btn" aria-label="Pause">⏸</button>
+        </div>
+      </div>
+
+      <div id="boss-bar-wrap">
+        <div id="boss-name">DREADNOUGHT CORE</div>
+        <div id="boss-bar-track"><div id="boss-bar-fill"></div></div>
+      </div>
+
+      <div id="banner"></div>
+
+      <div class="hud-bottom">
+        <div id="status-pills">
+          <div class="pill" id="kills-pill">✦ <span id="kills-val">0</span></div>
+          <div class="pill overcharge hidden" id="overcharge-pill">⚡ OVERCHARGE</div>
+        </div>
+        <button id="nova-btn" aria-label="EMP Nova">
+          <svg id="nova-ring" viewBox="0 0 76 76">
+            <circle cx="38" cy="38" r="34" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="4" />
+            <circle id="nova-arc" cx="38" cy="38" r="34" fill="none" stroke="#22f3ff" stroke-width="4"
+              stroke-dasharray="213.6" stroke-dashoffset="0" stroke-linecap="round" />
+          </svg>
+          <span id="nova-label">NOVA</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Title Overlay -->
+    <div id="overlay-menu" class="overlay show">
+      <div class="panel">
+        <img class="logo-icon" src="assets/img/icon.png" alt="Neon Survivor" />
+        <div class="title">NEON<br />SURVIVOR</div>
+        <div class="subtitle">Cyber Arena Survival</div>
+
+        <div class="stat-grid">
+          <div class="stat-box">
+            <div class="stat-label">Best</div>
+            <div class="stat-val" id="menu-best">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Wave</div>
+            <div class="stat-val" id="menu-wave">1</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Kills</div>
+            <div class="stat-val" id="menu-kills">0</div>
+          </div>
+        </div>
+
+        <button id="btn-play" class="primary-btn">PLAY</button>
+        <div style="display:flex;gap:10px;">
+          <button id="btn-menu-sfx" class="icon-btn" title="Sound Effects">🔊</button>
+          <button id="btn-menu-bgm" class="icon-btn" title="Music">🎵</button>
+        </div>
+        <div class="hint-line">Drag anywhere (or WASD / Arrows) · Auto-Aim Fire · Space / Tap NOVA</div>
+      </div>
+    </div>
+
+    <!-- Level Up Overlay -->
+    <div id="overlay-levelup" class="overlay">
+      <div class="panel">
+        <div class="title" style="font-size:clamp(24px,6.5vw,34px);">LEVEL UP!</div>
+        <div class="subtitle" id="levelup-sub">Choose an Upgrade</div>
+        <div id="upgrade-list"></div>
+      </div>
+    </div>
+
+    <!-- Pause Overlay -->
+    <div id="overlay-pause" class="overlay">
+      <div class="panel">
+        <div class="title" style="font-size:clamp(26px,7vw,38px);">PAUSED</div>
+        <button id="btn-resume" class="primary-btn">RESUME</button>
+        <button id="btn-pause-restart" class="secondary-btn">RESTART</button>
+        <button id="btn-pause-menu" class="secondary-btn">MENU</button>
+      </div>
+    </div>
+
+    <!-- Game Over Overlay -->
+    <div id="overlay-gameover" class="overlay">
+      <div class="panel">
+        <div class="title" style="font-size:clamp(28px,7.5vw,42px);">SYSTEM DOWN</div>
+        <div class="subtitle" id="gameover-newbest">Run Complete</div>
+        <div class="stat-grid">
+          <div class="stat-box">
+            <div class="stat-label">Score</div>
+            <div class="stat-val" id="go-score">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Wave</div>
+            <div class="stat-val" id="go-wave">1</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Kills</div>
+            <div class="stat-val" id="go-kills">0</div>
+          </div>
+        </div>
+        <button id="btn-retry" class="primary-btn">PLAY AGAIN</button>
+        <button id="btn-go-menu" class="secondary-btn">MENU</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
